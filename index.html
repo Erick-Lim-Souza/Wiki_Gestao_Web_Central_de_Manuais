@@ -568,6 +568,8 @@
                     { type: 'Melhoria', text: 'Cada módulo usa a cor do seu botão no ERP (menu, faixa do topo, selos, cards e cobertura por módulo).' },
                     { type: 'Melhoria', text: 'O portal passa a abrir em "Início / Todos os Manuais" e o módulo Comercial explica a variação "Wiki Basic".' },
                     { type: 'Novo', text: 'Menu "Extra" para configurações do sistema, parâmetros e treinamentos da equipe, com filtros automáticos por submódulo.' },
+                    { type: 'Novo', text: 'Manuais 09 a 19 do módulo Integração: fluxo geral, Tray, Bling, NuvemShop, WooCommerce, Correios, Vesti, ViaShop, Shopify, Magazord e Marketplaces.' },
+                    { type: 'Melhoria', text: 'Leitura e PDF dos manuais ganharam as seções opcionais "Telas" (passo a passo por tela) e "Botões" (o que cada botão faz); a busca também procura nelas.' },
                     { type: 'Correção', text: 'Selo "respostas no FAQ" não funcionava quando a busca tinha apóstrofo; sombras/desfoque que o navegador ignorava.' }
                 ]
             },
@@ -638,7 +640,9 @@
                 items: [
                     { title: 'Manuais do módulo Fiscal (NF-e / NFC-e / Devoluções)', tag: 'Fiscal' },
                     { title: 'Manuais do módulo Comercial (Pedidos, Orçamentos e PDV)', tag: 'Comercial' },
-                    { title: 'Manuais do módulo Integração (E-commerce e Marketplaces)', tag: 'Integração' }
+                    // { title: 'Manuais do módulo Integração (E-commerce e Marketplaces)', tag: 'Integração' }
+                    // v1.4.0: Integração entregue (manuais 09 a 19) — saiu de "Próximos Passos"; trocado pela revisão com o suporte.
+                    { title: 'Revisão dos manuais de Integração com a equipe de suporte (validar com uso real das telas)', tag: 'Integração' }
                 ]
             },
             {
@@ -788,6 +792,7 @@
         /**
          * MANUAIS PUBLICADOS NA CENTRAL
          * (Os 8 manuais oficiais do módulo Dashboard / Power BI)
+         * (v1.4.0: + manuais 09 a 19 do módulo Integração, no fim da lista)
          */
         const MANUALS = [
             {
@@ -1415,6 +1420,623 @@
                     'Escolha uma filial e confira que só as Peças produzidas mudam.',
                     'Clique em Limpar.'
                 ]
+            },
+            // ================= v1.4.0: MANUAIS DO MÓDULO INTEGRAÇÃO (09 a 19) =================
+            // Conteúdo levantado das telas do WikiGestaoWeb (menu Integração). Campos extras usados aqui:
+            //   screens: [{ title, access, steps[], note }]  -> seção "Telas" (passo a passo por tela)
+            //   buttons: [{ name, screen, desc }]            -> seção "Botões" (o que cada botão faz)
+            {
+                num: '09',
+                id: 'int-fluxo-geral',
+                areaId: 'integracao',
+                submodule: 'Geral',
+                title: 'Integração – Fluxo Geral do Pedido e dos Produtos',
+                pdfPath: 'pdfs/09 - Integracao Fluxo Geral - Passo a passo.pdf',
+                pdfName: '09 - Integracao Fluxo Geral - Passo a passo.pdf',
+                summary: 'Visão comum a todas as integrações (e-commerce e marketplaces): como os produtos são enviados para a plataforma e como o pedido que chega da loja vira venda, NF-e e etiqueta no Wiki.',
+                access: 'Menu lateral > Integração > (escolha a plataforma) > Gerenciar Produtos / Gerenciar Pedidos de Venda',
+                simpleSteps: [
+                    'PRODUTOS: em Gerenciar Produtos, clique em Novo, escolha a Tabela de Preço de Varejo, filtre (Produto, Marca, Coleção, Segmento, Grupo, SubGrupo), confira a grade e envie.',
+                    'Acompanhe o saldo do plano no topo da tela: Qtd. Máxima de Produtos, Produtos Ativos e Saldo. Não é possível enviar mais produtos do que o saldo.',
+                    'PEDIDOS: em Gerenciar Pedidos de Venda, informe o período (Tipo de Data: Cadastro ou Alteração) e clique em Pesquisar.',
+                    'Selecione o pedido na lista e clique em Aprovar: o pedido da loja passa a existir como venda no Wiki.',
+                    'Faça o CheckOut (separação/conferência) da venda. A maioria das ações seguintes exige CheckOut Total.',
+                    'Emita a NF-e (botão NF-e para um pedido ou NF-e em Lotes para vários).',
+                    'Gere a etiqueta de envio (Correios, JadLog ou J&T, conforme o Tipo de Frete do pedido) e, quando a plataforma permitir, envie o rastreio para a loja.'
+                ],
+                screens: [
+                    {
+                        title: 'Padrão das telas Gerenciar Produtos',
+                        access: 'Integração > (plataforma) > Gerenciar Produtos',
+                        steps: [
+                            'No topo aparece o quadro do plano: Qtd. Máxima de Produtos, Produtos Ativos e Saldo.',
+                            'Algumas plataformas mostram "Classificação Obrigatória": Marca, Categoria e Peso do Produto. Sem esses dados o produto é recusado pela plataforma.',
+                            'A lista mostra os produtos já enviados com ID da plataforma, referência, cor, tamanho, tabela de preço, data de movimentação e situação.',
+                            'Botão Novo: abre a tela de envio. Selecione a Tabela de Preço, use os filtros, confira a grade (Código, Referência, Produto, Tamanho, Cor, Preço, Estoque) e confirme o envio.',
+                            'A opção NÃO ENVIAR PRODUTOS LD (marcada por padrão) evita mandar produtos de linha descontinuada. "Limpar Grid" recomeça a seleção.'
+                        ]
+                    },
+                    {
+                        title: 'Padrão das telas Gerenciar Pedidos de Venda',
+                        access: 'Integração > (plataforma) > Gerenciar Pedidos de Venda',
+                        steps: [
+                            'Filtros: Tipo de Data, Data Inicial/Final, Checkout Venda (Sim, Não, Parcial), Status Interno Wiki (Aguardando Aprovar, Aprovado) e o tipo de pesquisa (Nº do pedido na loja, Nº Pedido Wiki, Cliente, Frete, Situação).',
+                            'Pesquisa por número aceita vários números separados por vírgula (ex.: 10,11,16) e ignora o período.',
+                            'Visão Padrão mostra a lista; Visão DashBoard mostra Qtd. Vendas, Valor Total e o gráfico de evolução do período (a escolha fica salva).',
+                            'O rodapé mostra Qtd. Vendas, Valor Total, Qtd. Selecionado e Vlr. Selecionado.',
+                            'Os botões de ação ficam no rodapé da tela e variam por plataforma (veja o manual de cada uma).'
+                        ],
+                        note: 'Regra geral: quase todas as ações (NF-e, Declaração, etiquetas) só funcionam com o pedido APROVADO e com CheckOut TOTAL.'
+                    }
+                ],
+                buttons: [
+                    { name: 'Aprovar', screen: 'Pedidos', desc: 'Gera a venda no Wiki a partir do pedido da loja (e o acerto financeiro, conforme parâmetro).' },
+                    { name: 'NF-e / NF-e em Lotes', screen: 'Pedidos', desc: 'Emite a nota de um pedido ou de vários de uma vez. Só para pedidos aprovados e com CheckOut Total.' },
+                    { name: 'Pedidos em Lotes', screen: 'Pedidos', desc: 'Imprime os pedidos selecionados (com opção de endereço por Grade ou por Referência).' },
+                    { name: 'Declaração de Conteúdo', screen: 'Pedidos', desc: 'Imprime a declaração para envio sem nota. Exige CheckOut Total.' },
+                    { name: 'Correios / JadLog / J&T', screen: 'Pedidos', desc: 'Gera, reimprime ou cancela a etiqueta da transportadora do Tipo de Frete do pedido.' },
+                    { name: 'Novo', screen: 'Produtos', desc: 'Abre a tela de envio de produtos para a plataforma.' }
+                ],
+                faq: [
+                    { q: 'O pedido da loja não aparece na pesquisa.', a: 'Confira o Tipo de Data (Cadastro x Alteração), o período e os filtros Checkout Venda e Status Interno. Para achar um pedido específico, pesquise pelo número (ignora o período).' },
+                    { q: 'Aparece "Só permitido Emitir NF-e se efetuou CheckOut Total na Venda".', a: 'A venda ainda não foi totalmente conferida. Faça o CheckOut de todos os itens e tente de novo.' },
+                    { q: 'Aparece "Pedido sem venda Wiki vinculada. Aprove o pedido antes de emitir a NF-e".', a: 'O pedido ainda está só na loja. Clique em Aprovar primeiro.' },
+                    { q: 'Não consigo enviar mais produtos.', a: 'O saldo do plano acabou (Produtos Ativos = Qtd. Máxima). Inative produtos que não vendem ou solicite aumento do plano.' },
+                    { q: 'Aparece "Tipo de Frete não cadastrado ou não pertence aos Correios".', a: 'O frete escolhido na loja não está vinculado aos Correios no Wiki. Verifique o cadastro do Tipo de Frete ou use a transportadora correta.' }
+                ],
+                practice: [
+                    'Abrir Gerenciar Produtos de uma plataforma e identificar o Saldo do plano.',
+                    'Abrir Gerenciar Pedidos, pesquisar o mês atual e alternar entre Visão Padrão e Visão DashBoard.',
+                    'Pesquisar dois pedidos de uma vez pelo número (ex.: 10,11).',
+                    'Na base de teste, aprovar um pedido, fazer o CheckOut e emitir a NF-e.'
+                ]
+            },
+            {
+                num: '10',
+                id: 'int-tray',
+                areaId: 'integracao',
+                submodule: 'Geral',
+                title: 'Integração – Tray',
+                pdfPath: 'pdfs/10 - Integracao Tray - Passo a passo.pdf',
+                pdfName: '10 - Integracao Tray - Passo a passo.pdf',
+                summary: 'Envio e manutenção de produtos na loja Tray e gestão completa dos pedidos: aprovação, NF-e, declaração, etiquetas Correios/JadLog/J&T, atualização de status e exportação para Excel.',
+                access: 'Menu lateral > Integração > Tray > Gerenciar Produtos / Gerenciar Pedidos de Venda',
+                simpleSteps: [
+                    'Envie os produtos em Gerenciar Produtos > Novo.',
+                    'Acompanhe envios e erros na aba Movimentação (filtro por data e Ação).',
+                    'Em Gerenciar Pedidos de Venda, pesquise, aprove, faça o CheckOut, emita a NF-e e gere a etiqueta.'
+                ],
+                screens: [
+                    {
+                        title: 'Gerenciar Produtos',
+                        access: 'Integração > Tray > Gerenciar Produtos',
+                        steps: [
+                            'Aba Lista Produtos: escolha a Situação (Ativos, Inativos, Deletados na Tray, Todos) e clique em Pesquisar. A lista mostra ID Prod., Referência, Descrição, Cor, Tamanho, ID Tray, SKU Tray, Data Atualização e Valor Unitário.',
+                            'Aba Movimentação: informe Data inicial/final e a Ação (Todas, Cadastrar, Atualizar / Ativação, Inativar, Status do Produto, Deletar na Plataforma) e clique em Pesquisar. Clique na movimentação para ver os Produtos da Movimentação (Id Tray antes/depois).',
+                            'Novo: selecione a Tabela de Preço de Varejo e marque, se precisar, Atualiza Variações, Atualiza Estoque e Não Atualiza Preço.',
+                            'Filtre por Produto, Marca, Coleção, Segmento, Grupo ou SubGrupo, confira a grade (Código, Referência, Tamanho, Cor, Preço, Estoque, Cod Barras) e envie.',
+                            'Atualizar Cad. Básico reenvia os dados do cadastro dos produtos já existentes na Tray.'
+                        ],
+                        note: 'Atualiza Estoque só funciona junto com Atualiza Variações (o sistema avisa se faltar).'
+                    },
+                    {
+                        title: 'Gerenciar Pedidos de Venda',
+                        access: 'Integração > Tray > Gerenciar Pedidos de Venda',
+                        steps: [
+                            'Filtre por Tipo Data, período, Checkout Venda, Status Interno Wiki e tipo de pesquisa (Nº Pedido Tray, Nº Pedido Wiki, Cliente, Frete, Situação) e clique em Pesquisar.',
+                            'Colunas principais: Nº Pedido, Nº Tray, Nº NF-e, Emp NF-e, Nº Acerto, CheckOut, Cliente, Data Emissão, Valor Total, Situação Tray, Tp. Frete, ID Rastreio, Vl. Frete, Local Pedido e Aprovado.',
+                            'Selecione o pedido e clique em Aprovar. Depois faça o CheckOut da venda.',
+                            'Emita a nota em NF-e (um pedido) ou NF-e em Lotes (vários, escolhendo a Empresa de Destino).',
+                            'Gere a etiqueta: Correios (gerar/reimprimir/cancelar pré-postagem), JadLog ou J&T (abrem uma janela de opções: Gerar, Imprimir ou Cancelar Etiqueta).',
+                            'Use Atualizar Status para buscar a situação mais recente do pedido na Tray e Excel para exportar a lista.'
+                        ],
+                        note: 'Se o parâmetro "não gera acerto na aprovação" estiver ligado, a coluna Aprovado aparece e o Desaprovar fica desabilitado. Alterar Tipo de Frete e Declaração com Etiqueta só aparecem para algumas empresas matriz.'
+                    }
+                ],
+                buttons: [
+                    { name: 'Novo', screen: 'Produtos', desc: 'Envia produtos novos para a Tray.' },
+                    { name: 'Atualizar Cad. Básico', screen: 'Produtos', desc: 'Atualiza na Tray os dados de cadastro dos produtos já enviados.' },
+                    { name: 'Deleta Produto na Plataforma', screen: 'Produtos', desc: 'Remove o produto da loja Tray (fica na situação "Deletados na Tray").' },
+                    { name: 'Imprimir', screen: 'Produtos', desc: 'Relatório dos produtos ativos.' },
+                    { name: 'Aprovar', screen: 'Pedidos', desc: 'Gera a venda no Wiki. Pedidos de troca são marcados como TROCA.' },
+                    { name: 'NF-e / NF-e em Lotes', screen: 'Pedidos', desc: 'Emite ou imprime notas. Para imprimir em lote, selecione NF-es da mesma empresa emissora.' },
+                    { name: 'Pedidos em Lotes', screen: 'Pedidos', desc: 'Imprime os pedidos (endereço por Grade ou Referência).' },
+                    { name: 'Declaração de Conteúdo', screen: 'Pedidos', desc: 'Imprime a declaração (máx. 20 por lote). Exige CheckOut Total.' },
+                    { name: 'Altera Endereço Cliente', screen: 'Pedidos', desc: 'Corrige o endereço do cliente vinculado ao pedido (um pedido por vez).' },
+                    { name: 'Atualizar Status', screen: 'Pedidos', desc: 'Atualiza a situação do pedido com a Tray (um por vez).' },
+                    { name: 'Correios / JadLog / J&T', screen: 'Pedidos', desc: 'Etiquetas e pré-postagem conforme o Tipo de Frete do pedido.' },
+                    { name: 'Excel', screen: 'Pedidos', desc: 'Exporta a lista pesquisada.' }
+                ],
+                faq: [
+                    { q: 'Aparece "Só é permitido Emitir Etiquetas da Jadlog se efetuou CheckOut Total da Venda".', a: 'Finalize o CheckOut de todos os itens da venda antes de gerar a etiqueta.' },
+                    { q: 'Aparece "Etiqueta já foi criada na JadLog".', a: 'Use a opção Imprimir Etiqueta, ou cancele a etiqueta atual antes de gerar outra.' },
+                    { q: 'Não consigo alterar o Tipo de Frete.', a: 'O pedido precisa estar aprovado, sem etiqueta gerada e sem acerto vinculado (cancele o acerto antes).' },
+                    { q: 'Aparece "não existe identificação do Cadastro de cliente com o Pedido do Tray".', a: 'O cliente do pedido não foi vinculado ao cadastro do Wiki. Aprove/atualize o pedido ou verifique o cadastro do cliente.' },
+                    { q: 'Imprimir NF-e em lote dá erro de empresa emissora.', a: 'Selecione apenas notas da mesma Empresa Emissora. Para autorizar, selecione só pedidos sem nota.' }
+                ],
+                practice: [
+                    'Pesquisar a aba Movimentação dos últimos 7 dias filtrando a Ação Cadastrar.',
+                    'Enviar um produto de teste com a Tabela de Varejo e conferir o ID Tray na lista.',
+                    'Aprovar um pedido de teste, fazer o CheckOut e emitir a NF-e.',
+                    'Gerar e cancelar uma etiqueta JadLog em um pedido de teste.',
+                    'Exportar a lista de pedidos do mês para Excel.'
+                ]
+            },
+            {
+                num: '11',
+                id: 'int-bling',
+                areaId: 'integracao',
+                submodule: 'Geral',
+                title: 'Integração – Bling',
+                pdfPath: 'pdfs/11 - Integracao Bling - Passo a passo.pdf',
+                pdfName: '11 - Integracao Bling - Passo a passo.pdf',
+                summary: 'Envio de produtos para o Bling (com Marca, Categoria e Peso obrigatórios) e gestão dos pedidos: aprovação, impressão, declaração, Correios e etiqueta JadLog.',
+                access: 'Menu lateral > Integração > Bling > Gerenciar Produtos / Gerenciar Pedidos de Venda',
+                simpleSteps: [
+                    'Garanta que os produtos têm Marca, Categoria e Peso cadastrados.',
+                    'Envie os produtos em Gerenciar Produtos > Novo.',
+                    'Em Gerenciar Pedidos de Venda, pesquise, aprove e gere a etiqueta.'
+                ],
+                screens: [
+                    {
+                        title: 'Gerenciar Produtos',
+                        access: 'Integração > Bling > Gerenciar Produtos',
+                        steps: [
+                            'Confira o quadro Classificação Obrigatória (Marca, Categoria e Peso do Produto) e o saldo do plano.',
+                            'A lista mostra ID Bling, Ref., Produto, Cor, Tamanho, Tab. Preço, Data Movimentação e Situação.',
+                            'Novo: informe o período (Data Inicial/Final), a Tabela de Preço de Varejo e filtre por Produto, Marca, Coleção, Segmento, Grupo ou SubGrupo.',
+                            'Confira a grade (inclui ID Cor e ID Bling) e envie. Atualizar Cad. Básico reenvia o cadastro dos produtos já enviados.'
+                        ],
+                        note: 'Quando a empresa trabalha com produto pai, é obrigatório selecionar um produto (não carrega todos de uma vez). Cores já enviadas não são reenviadas.'
+                    },
+                    {
+                        title: 'Gerenciar Pedidos de Venda',
+                        access: 'Integração > Bling > Gerenciar Pedidos de Venda',
+                        steps: [
+                            'Pesquise o período. Colunas: Nº Pedido, Nº Bling, NF-e, Nº Acerto, Cliente, Data Emissão, Valor Total e Situação.',
+                            'Selecione UM pedido e clique em Aprovar (o sistema pede confirmação).',
+                            'Imprima em Pedidos em Lotes ou Declaração de Conteúdo.',
+                            'Gere a pré-postagem nos Correios ou a etiqueta JadLog conforme o frete.'
+                        ]
+                    }
+                ],
+                buttons: [
+                    { name: 'Novo', screen: 'Produtos', desc: 'Envia produtos para o Bling.' },
+                    { name: 'Atualizar Cad. Básico', screen: 'Produtos', desc: 'Atualiza o cadastro dos produtos já enviados.' },
+                    { name: 'Aprovar', screen: 'Pedidos', desc: 'Gera a venda no Wiki (um pedido por vez).' },
+                    { name: 'Pedidos em Lotes', screen: 'Pedidos', desc: 'Imprime os pedidos selecionados.' },
+                    { name: 'Declaração de Conteúdo', screen: 'Pedidos', desc: 'Imprime a declaração de conteúdo.' },
+                    { name: 'Correios', screen: 'Pedidos', desc: 'Gera, reimprime ou cancela a pré-postagem.' },
+                    { name: 'Gerar Etiqueta JadLog', screen: 'Pedidos', desc: 'Gera ou cancela a etiqueta JadLog (uma por envio).' }
+                ],
+                faq: [
+                    { q: 'O produto não aparece no Bling.', a: 'Verifique Marca, Categoria e Peso no cadastro do produto: são obrigatórios para o Bling.' },
+                    { q: 'Aparece "Todas as cores deste produto já foram enviadas ao Bling".', a: 'O produto já está no Bling. Use Atualizar Cad. Básico para mudar dados.' },
+                    { q: 'Aparece "Selecione apenas 1 pedido por vez para Aprovar".', a: 'No Bling a aprovação é individual. Marque um pedido por vez.' },
+                    { q: 'Aparece "Quando Trabalha com produto pai, não é permitido carregar todos os produtos".', a: 'Escolha um produto no filtro Produto antes de carregar a grade.' }
+                ],
+                practice: [
+                    'Conferir Marca, Categoria e Peso de um produto e enviá-lo ao Bling.',
+                    'Aprovar um pedido de teste e imprimir em Pedidos em Lotes.',
+                    'Gerar uma pré-postagem nos Correios em pedido de teste.'
+                ]
+            },
+            {
+                num: '12',
+                id: 'int-nuvemshop',
+                areaId: 'integracao',
+                submodule: 'Geral',
+                title: 'Integração – NuvemShop',
+                pdfPath: 'pdfs/12 - Integracao NuvemShop - Passo a passo.pdf',
+                pdfName: '12 - Integracao NuvemShop - Passo a passo.pdf',
+                summary: 'Envio, atualização e inativação de produtos na NuvemShop e gestão dos pedidos, incluindo NF-e, etiquetas Correios/JadLog e envio do código de rastreio para a loja.',
+                access: 'Menu lateral > Integração > NuvemShop > Gerenciar Produtos / Gerenciar Pedidos de Venda',
+                simpleSteps: [
+                    'Envie os produtos em Gerenciar Produtos > Novo.',
+                    'Aprove o pedido, faça o CheckOut e emita a NF-e.',
+                    'Gere a etiqueta e use Enviar Rastreio para informar o código ao cliente na NuvemShop.'
+                ],
+                screens: [
+                    {
+                        title: 'Gerenciar Produtos',
+                        access: 'Integração > NuvemShop > Gerenciar Produtos',
+                        steps: [
+                            'Lista: ID NuvemShop, Ref., Produto, Cor, Tamanho, Tab. Preço, Data Movimentação e Situação, com o saldo do plano no topo.',
+                            'Novo: selecione a Tabela de Preço de Varejo, filtre e confira a grade. A tela mostra Quantidade de Variações e Quantidade de Produtos.',
+                            'Atualizar Cad. Básico reenvia dados e SKUs; Inativar Produtos tira o produto da vitrine; Imprimir gera a lista.'
+                        ]
+                    },
+                    {
+                        title: 'Gerenciar Pedidos de Venda',
+                        access: 'Integração > NuvemShop > Gerenciar Pedidos de Venda',
+                        steps: [
+                            'Pesquise o período. Colunas: Nº Pedido, Cod. e Nº NuvemShop, NF-e, Nº Acerto, Cliente, Data Emissão, Valor Total, Situação, Status Pagamento, Tipo Frete e Rastreio.',
+                            'Aprove o pedido, faça o CheckOut e emita a NF-e (ou NF-e em Lotes).',
+                            'Gere a etiqueta pelos Correios ou JadLog (Cancelar Etiq. JadLog desfaz).',
+                            'Selecione um pedido e clique em Enviar Rastreio para mandar o código à NuvemShop.'
+                        ]
+                    }
+                ],
+                buttons: [
+                    { name: 'Novo', screen: 'Produtos', desc: 'Envia produtos para a NuvemShop.' },
+                    { name: 'Atualizar Cad. Básico', screen: 'Produtos', desc: 'Atualiza cadastro e SKUs.' },
+                    { name: 'Inativar Produtos', screen: 'Produtos', desc: 'Inativa os produtos selecionados na loja.' },
+                    { name: 'Imprimir', screen: 'Produtos', desc: 'Relatório de produtos.' },
+                    { name: 'Aprovar', screen: 'Pedidos', desc: 'Gera a venda no Wiki.' },
+                    { name: 'NF-e / NF-e em Lotes', screen: 'Pedidos', desc: 'Emite ou imprime as notas.' },
+                    { name: 'Pedidos em Lotes / Declaração de Conteúdo', screen: 'Pedidos', desc: 'Impressões do pedido.' },
+                    { name: 'Gerar Etiqueta JadLog / Cancelar Etiq. JadLog', screen: 'Pedidos', desc: 'Etiqueta da JadLog.' },
+                    { name: 'Correios', screen: 'Pedidos', desc: 'Pré-postagem dos Correios.' },
+                    { name: 'Enviar Rastreio', screen: 'Pedidos', desc: 'Envia o código de rastreio para a NuvemShop (um pedido por vez).' },
+                    { name: 'Altera Endereço Cliente', screen: 'Pedidos', desc: 'Corrige o endereço do cliente.' }
+                ],
+                faq: [
+                    { q: 'Aparece "É Necessário Configurar parâmetros".', a: 'Os parâmetros da integração NuvemShop (transportadora/etiqueta) não estão completos. Revise a configuração da integração antes de gerar etiquetas.' },
+                    { q: 'Aparece "Já existe etiqueta gerada para este pedido".', a: 'O pedido já tem rastreio. Reimprima a etiqueta ou cancele antes de gerar outra.' },
+                    { q: 'Cliente não recebeu o rastreio.', a: 'Depois de gerar a etiqueta, use Enviar Rastreio no pedido para atualizar a NuvemShop.' }
+                ],
+                practice: [
+                    'Enviar um produto e depois inativá-lo na base de teste.',
+                    'Aprovar um pedido, emitir NF-e e gerar etiqueta.',
+                    'Enviar o rastreio de um pedido de teste para a NuvemShop.'
+                ]
+            },
+            {
+                num: '13',
+                id: 'int-woocommerce',
+                areaId: 'integracao',
+                submodule: 'Geral',
+                title: 'Integração – WooCommerce',
+                pdfPath: 'pdfs/13 - Integracao WooCommerce - Passo a passo.pdf',
+                pdfName: '13 - Integracao WooCommerce - Passo a passo.pdf',
+                summary: 'Envio de produtos para a loja WooCommerce (com tabelas de varejo e revenda) e gestão simples dos pedidos: aprovação com acerto financeiro e declaração de conteúdo.',
+                access: 'Menu lateral > Integração > WooCommerce > Gerenciar Produtos / Gerenciar Pedidos de Venda',
+                simpleSteps: [
+                    'Garanta Marca, Categoria e Peso nos produtos.',
+                    'Envie os produtos em Gerenciar Produtos > Novo.',
+                    'Em Gerenciar Pedidos de Venda, aprove o pedido (gera o acerto financeiro).'
+                ],
+                screens: [
+                    {
+                        title: 'Gerenciar Produtos',
+                        access: 'Integração > WooCommerce > Gerenciar Produtos',
+                        steps: [
+                            'Confira a Classificação Obrigatória (Marca, Categoria, Peso) e o saldo do plano.',
+                            'Novo: selecione a Tabela de Preço de Varejo, marque Atualiza Variações / Atualiza Estoque se for o caso e filtre os produtos.',
+                            'A grade mostra Referência, Produto, Tabela de Varejo, Tabela de Revenda e Peso. Envie.',
+                            'Atualizar Cad. Básico, Inativar Produtos e Imprimir completam a manutenção.'
+                        ]
+                    },
+                    {
+                        title: 'Gerenciar Pedidos de Venda',
+                        access: 'Integração > WooCommerce > Gerenciar Pedidos de Venda',
+                        steps: [
+                            'Pesquise. Colunas: Nº Pedido, Nº WooCommerce, NF-e, Emp. NF-e, Acerto, Situação, Cliente, Data Emissão e Valor Total.',
+                            'Selecione UM pedido e clique em Aprovar: o sistema pergunta se deseja realizar o acerto financeiro da venda.',
+                            'Imprima a Declaração de Conteúdo quando precisar enviar sem nota.'
+                        ]
+                    }
+                ],
+                buttons: [
+                    { name: 'Novo', screen: 'Produtos', desc: 'Envia produtos para a loja.' },
+                    { name: 'Atualizar Cad. Básico', screen: 'Produtos', desc: 'Atualiza cadastro e SKUs.' },
+                    { name: 'Inativar Produtos', screen: 'Produtos', desc: 'Inativa produtos na loja.' },
+                    { name: 'Imprimir', screen: 'Produtos', desc: 'Relatório de produtos.' },
+                    { name: 'Aprovar', screen: 'Pedidos', desc: 'Gera a venda e o acerto financeiro (um pedido por vez).' },
+                    { name: 'Declaração de Conteúdo', screen: 'Pedidos', desc: 'Imprime a declaração.' }
+                ],
+                faq: [
+                    { q: 'Aparece "Selecione apenas 1 pedido por vez para gerar o acerto".', a: 'A aprovação gera o acerto financeiro e é feita um pedido por vez.' },
+                    { q: 'O preço de revenda não aparece na loja.', a: 'Confira se o produto tem preço na Tabela de Revenda (coluna da grade na tela Novo).' }
+                ],
+                practice: [
+                    'Enviar um produto com peso cadastrado.',
+                    'Aprovar um pedido de teste confirmando o acerto financeiro.'
+                ]
+            },
+            {
+                num: '14',
+                id: 'int-correios',
+                areaId: 'integracao',
+                submodule: 'Geral',
+                title: 'Integração – Correios (Pré-Postagem)',
+                pdfPath: 'pdfs/14 - Integracao Correios Pre-Postagem - Passo a passo.pdf',
+                pdfName: '14 - Integracao Correios Pre-Postagem - Passo a passo.pdf',
+                summary: 'Relatório de Pré-Postagem dos Correios para conferir os envios do período por cliente, com opção de exportar em Excel.',
+                access: 'Menu lateral > Integração > Correios > Pré-Postagem Correios',
+                simpleSteps: [
+                    'Informe Data Inicial e Data Final.',
+                    'Escolha o Tipo de Data.',
+                    'Se quiser, filtre por Cliente e marque Excel para exportar.',
+                    'Gere o relatório.'
+                ],
+                screens: [
+                    {
+                        title: 'Pré-Postagem Correios',
+                        access: 'Integração > Correios > Pré-Postagem Correios',
+                        steps: [
+                            'Preencha o período (Data Inicial e Data Final) e o Tipo de Data.',
+                            'Opcional: selecione um Cliente para ver só os envios dele.',
+                            'Marque Excel para receber a planilha em vez do relatório em tela.',
+                            'Gere e confira os pedidos pré-postados.'
+                        ],
+                        note: 'A pré-postagem em si é feita no botão Correios das telas Gerenciar Pedidos de cada plataforma. Esta tela é o relatório de conferência.'
+                    }
+                ],
+                buttons: [
+                    { name: 'Correios (nas telas de Pedidos)', screen: 'Pedidos', desc: 'Gera, reimprime ou cancela a pré-postagem de um pedido.' }
+                ],
+                faq: [
+                    { q: 'O pedido não aparece no relatório.', a: 'Confira se a pré-postagem foi gerada no botão Correios da tela de pedidos e se o Tipo de Data e o período estão corretos.' },
+                    { q: 'Aparece "Selecione uma venda para cancelar a Prepostagem".', a: 'Na tela de pedidos, marque o pedido antes de cancelar. Só é permitido cancelar um por vez.' }
+                ],
+                practice: [
+                    'Gerar o relatório da última semana.',
+                    'Gerar o mesmo relatório em Excel filtrando um cliente.'
+                ]
+            },
+            {
+                num: '15',
+                id: 'int-vesti',
+                areaId: 'integracao',
+                submodule: 'Geral',
+                title: 'Integração – Vesti',
+                pdfPath: 'pdfs/15 - Integracao Vesti - Passo a passo.pdf',
+                pdfName: '15 - Integracao Vesti - Passo a passo.pdf',
+                summary: 'Envio de produtos e categorias para a Vesti e gestão dos pedidos: aprovar/desaprovar, NF-e, impressões e etiquetas.',
+                access: 'Menu lateral > Integração > Vesti > Gerenciar Produtos / Gerenciar Pedidos de Venda',
+                simpleSteps: [
+                    'Envie produtos em Gerenciar Produtos > Novo (com ou sem categoria).',
+                    'Aprove o pedido e emita a NF-e (um por vez).'
+                ],
+                screens: [
+                    {
+                        title: 'Gerenciar Produtos',
+                        access: 'Integração > Vesti > Gerenciar Produtos',
+                        steps: [
+                            'Lista: Status, ID Prod., Referência, Descrição, Cor, ID Vesti, SKU Vesti, Data Atualização e Valor Unitário.',
+                            'Novo: selecione a Tabela de Preço de Varejo, filtre e confira a grade.',
+                            'Marque NÃO ENVIAR CATEGORIA se a categoria já existir na Vesti; desmarque para enviar junto.',
+                            'Envie. A tela também atualiza estoque e inativa produtos já enviados.'
+                        ]
+                    },
+                    {
+                        title: 'Gerenciar Pedidos de Venda',
+                        access: 'Integração > Vesti > Gerenciar Pedidos de Venda',
+                        steps: [
+                            'Pesquise. Colunas: Nº Pedido, Nº Vesti, Nº NF-e, Emp. NF-e, Nº Acerto, CheckOut, Cliente, Dt. Emissão, Valor Total, Situação Vesti, Tp. Frete, ID Rastreio, Vl. Frete.',
+                            'Selecione UM pedido e clique em Aprovar.',
+                            'Emita a NF-e (um pedido por vez).'
+                        ]
+                    }
+                ],
+                buttons: [
+                    { name: 'Novo', screen: 'Produtos', desc: 'Envia produtos (e categorias) para a Vesti.' },
+                    { name: 'Aprovar', screen: 'Pedidos', desc: 'Gera a venda no Wiki (um por vez).' },
+                    { name: 'NF-e', screen: 'Pedidos', desc: 'Emite a nota do pedido (um por vez).' }
+                ],
+                faq: [
+                    { q: 'Aparece "Pedido já Aprovado!".', a: 'O pedido já virou venda no Wiki. Siga para CheckOut e NF-e.' },
+                    { q: 'A categoria não aparece na Vesti.', a: 'Reenvie o produto com a opção NÃO ENVIAR CATEGORIA desmarcada.' }
+                ],
+                practice: [
+                    'Enviar um produto com categoria.',
+                    'Aprovar um pedido e emitir NF-e em base de teste.'
+                ]
+            },
+            {
+                num: '16',
+                id: 'int-viashop',
+                areaId: 'integracao',
+                submodule: 'Geral',
+                title: 'Integração – ViaShop',
+                pdfPath: 'pdfs/16 - Integracao ViaShop - Passo a passo.pdf',
+                pdfName: '16 - Integracao ViaShop - Passo a passo.pdf',
+                summary: 'Envio de produtos para a ViaShop com preço de varejo e atacado, unificação/reativação de produtos e aprovação dos pedidos com acerto financeiro.',
+                access: 'Menu lateral > Integração > ViaShop > Gerenciar Produtos / Gerenciar Pedidos de Venda',
+                simpleSteps: [
+                    'Garanta Marca, Categoria e Peso nos produtos.',
+                    'Envie em Gerenciar Produtos > Novo informando as tabelas de Varejo e Atacado.',
+                    'Aprove os pedidos (gera o acerto financeiro).'
+                ],
+                screens: [
+                    {
+                        title: 'Gerenciar Produtos',
+                        access: 'Integração > ViaShop > Gerenciar Produtos',
+                        steps: [
+                            'Lista: ID, Referência, ID ViaShop, Descrição, Ref. Wiki, Preço Varejo, Preço Atacado, Situação e Data Movimentação.',
+                            'Novo: selecione a Tabela de Preço de Varejo E a Tabela de Preço de Atacado (as duas são obrigatórias).',
+                            'Opções: UNIFICAR PRODUTO PARA ENVIO (junta as variações num anúncio) e REATIVAR PRODUTO (volta a anunciar produto inativo).',
+                            'Confira a grade (EAN, Preço V., Preço A., Estoque, Grupo, Categoria, Coleção) e envie.',
+                            'Atualizar Cad. Básico e Inativar Produtos fazem a manutenção.'
+                        ]
+                    },
+                    {
+                        title: 'Gerenciar Pedidos de Venda',
+                        access: 'Integração > ViaShop > Gerenciar Pedidos de Venda',
+                        steps: [
+                            'Pesquise. Colunas: Nº Pedido, Nº ViaShop, NF-e, Emp. NF-e, Acerto, Status ViaShop, Situação Wiki, Cliente, Data Emissão, Valor Total e Vendedor.',
+                            'Selecione UM pedido e clique em Aprovar, confirmando o acerto financeiro.'
+                        ]
+                    }
+                ],
+                buttons: [
+                    { name: 'Novo', screen: 'Produtos', desc: 'Envia produtos com preço de varejo e atacado.' },
+                    { name: 'Atualizar Cad. Básico', screen: 'Produtos', desc: 'Reenvia o cadastro básico.' },
+                    { name: 'Inativar Produtos', screen: 'Produtos', desc: 'Inativa produtos na ViaShop.' },
+                    { name: 'Aprovar', screen: 'Pedidos', desc: 'Gera a venda e o acerto financeiro (um por vez).' }
+                ],
+                faq: [
+                    { q: 'Aparece "Selecione a tabela de preço de atacado".', a: 'A ViaShop exige as duas tabelas (Varejo e Atacado) na tela Novo.' },
+                    { q: 'Produto inativo precisa voltar a vender.', a: 'Use Novo com a opção REATIVAR PRODUTO marcada.' }
+                ],
+                practice: [
+                    'Enviar um produto com as duas tabelas de preço.',
+                    'Aprovar um pedido de teste.'
+                ]
+            },
+            {
+                num: '17',
+                id: 'int-shopify',
+                areaId: 'integracao',
+                submodule: 'Geral',
+                title: 'Integração – Shopify',
+                pdfPath: 'pdfs/17 - Integracao Shopify - Passo a passo.pdf',
+                pdfName: '17 - Integracao Shopify - Passo a passo.pdf',
+                summary: 'Envio de produtos para a Shopify (com local de estoque) e gestão dos pedidos: aprovar/desaprovar, NF-e, impressões, Correios, JadLog e envio de rastreio.',
+                access: 'Menu lateral > Integração > Shopify > Gerenciar Produtos / Gerenciar Pedidos de Venda',
+                simpleSteps: [
+                    'Envie produtos em Gerenciar Produtos > Novo escolhendo o Local de Estoque do Shopify.',
+                    'Aprove, faça o CheckOut e emita a NF-e.',
+                    'Gere a etiqueta e envie o rastreio ao Shopify.'
+                ],
+                screens: [
+                    {
+                        title: 'Gerenciar Produtos',
+                        access: 'Integração > Shopify > Gerenciar Produtos',
+                        steps: [
+                            'Lista: Status, Id Prod, Referência, Descrição, Cor, Id Shopify, Sku Shopify, Data Atualização e Vlr. Unit.',
+                            'Novo: selecione a Tabela de Preço de Varejo e filtre (pode usar Data inicial/final). A opção Inativar Produto inativa em vez de enviar.',
+                            'Ao enviar, escolha o Local de Estoque do Shopify e clique em Salvar e Enviar.'
+                        ],
+                        note: 'A Shopify aceita no máximo 100 variações (cor x tamanho) por produto.'
+                    },
+                    {
+                        title: 'Gerenciar Pedidos de Venda',
+                        access: 'Integração > Shopify > Gerenciar Pedidos de Venda',
+                        steps: [
+                            'Pesquise. Colunas: Nº Pedido, Nº Shopify, Nº NF-e, NF-e Emp., Nº Acerto, CheckOut, Cliente, Data Emissão, Valor Total, Situação Shopify, Status Pagamento, Tp. Frete, ID Rastreio, Vl. Frete.',
+                            'Aprove o pedido (confirma o acerto financeiro) e faça o CheckOut.',
+                            'Emita a NF-e (uma por vez).',
+                            'No botão Correios escolha: Etiqueta Correios (Gerar / Reimprimir), Cancela Etiq. Correios, Situação nos Correios ou Enviar Rastreio ao Shopify.',
+                            'Para frete JadLog use Gerar Etiqueta JadLog.'
+                        ]
+                    }
+                ],
+                buttons: [
+                    { name: 'Novo', screen: 'Produtos', desc: 'Envia ou inativa produtos na Shopify.' },
+                    { name: 'Aprovar', screen: 'Pedidos', desc: 'Gera a venda e o acerto financeiro.' },
+                    { name: 'NF-e', screen: 'Pedidos', desc: 'Emite a nota (um pedido por vez).' },
+                    { name: 'Pedidos em Lotes / Declaração de Conteúdo', screen: 'Pedidos', desc: 'Impressões do pedido.' },
+                    { name: 'Altera Endereço Cliente', screen: 'Pedidos', desc: 'Corrige o endereço.' },
+                    { name: 'Correios', screen: 'Pedidos', desc: 'Etiqueta, cancelamento, situação e envio do rastreio.' },
+                    { name: 'Gerar Etiqueta JadLog', screen: 'Pedidos', desc: 'Etiqueta JadLog.' }
+                ],
+                faq: [
+                    { q: 'Aparece "Shopify só aceita até 100 variações do mesmo produto".', a: 'Reduza as cores/tamanhos enviados ou divida o produto.' },
+                    { q: 'Aparece "Pedido ainda não foi gerado no Wiki!".', a: 'Aprove o pedido antes de emitir a NF-e.' },
+                    { q: 'Aparece "Pedido sem etiqueta gerada (Correios, Jadlog ou J&T)" ao enviar rastreio.', a: 'Gere a etiqueta primeiro; só depois envie o rastreio.' },
+                    { q: 'Aparece "Selecione o local de estoque do Shopify".', a: 'Na janela final do envio escolha o local de estoque cadastrado na Shopify.' }
+                ],
+                practice: [
+                    'Enviar um produto escolhendo o local de estoque.',
+                    'Aprovar um pedido, emitir NF-e e gerar etiqueta Correios.',
+                    'Consultar a Situação nos Correios e enviar o rastreio ao Shopify.'
+                ]
+            },
+            {
+                num: '18',
+                id: 'int-magazord',
+                areaId: 'integracao',
+                submodule: 'Geral',
+                title: 'Integração – Magazord',
+                pdfPath: 'pdfs/18 - Integracao Magazord - Passo a passo.pdf',
+                pdfName: '18 - Integracao Magazord - Passo a passo.pdf',
+                summary: 'Envio de produtos para a Magazord. Esta integração tem apenas a tela Gerenciar Produtos.',
+                access: 'Menu lateral > Integração > Magazord > Gerenciar Produtos',
+                simpleSteps: [
+                    'Abra Gerenciar Produtos e confira o saldo do plano.',
+                    'Clique em Novo, selecione a tabela de preço, filtre e envie.',
+                    'Confira o Id Magazord e a Data Atualização na lista.'
+                ],
+                screens: [
+                    {
+                        title: 'Gerenciar Produtos',
+                        access: 'Integração > Magazord > Gerenciar Produtos',
+                        steps: [
+                            'Lista: Status, Id Prod, Referência, Descrição, Cor, Tamanho, Id Magazord, Data Atualização e Vlr. Unit.',
+                            'Novo: envia os produtos selecionados para a Magazord.'
+                        ],
+                        note: 'Não há tela de pedidos da Magazord no Wiki Gestão Web.'
+                    }
+                ],
+                buttons: [
+                    { name: 'Novo', screen: 'Produtos', desc: 'Envia produtos para a Magazord.' }
+                ],
+                faq: [
+                    { q: 'Onde vejo os pedidos da Magazord?', a: 'A integração Magazord no Wiki Gestão Web cobre só produtos. Os pedidos são tratados pela própria plataforma.' }
+                ],
+                practice: [
+                    'Enviar um produto e conferir o Id Magazord na lista.'
+                ]
+            },
+            {
+                num: '19',
+                id: 'int-marketplaces',
+                areaId: 'integracao',
+                submodule: 'Geral',
+                title: 'Integração – Marketplaces (Mercado Livre, Shopee, TikTok Shop)',
+                pdfPath: 'pdfs/19 - Integracao Marketplaces - Passo a passo.pdf',
+                pdfName: '19 - Integracao Marketplaces - Passo a passo.pdf',
+                summary: 'Cadastro e manutenção de anúncios nos marketplaces (plataforma, conta, categoria, tipo de anúncio, medidas) e gestão dos pedidos com prazo de envio, NF-e, etiqueta e checkout.',
+                access: 'Menu lateral > Integração > MarketPlaces > Gerenciar Produtos / Gerenciar Pedidos',
+                simpleSteps: [
+                    'Em Gerenciar Produtos > Novo, escolha a Plataforma, a tabela de preço, o produto, peso/medidas, categoria e as contas.',
+                    'Em Gerenciar Pedidos, use Prazo Envio = Despachar hoje / Atrasados para priorizar.',
+                    'Aprove, faça o CheckOut, emita a NF-e, envie a NF-e (Shopee) e baixe a etiqueta.'
+                ],
+                screens: [
+                    {
+                        title: 'Gerenciar Produtos (anúncios)',
+                        access: 'Integração > MarketPlaces > Gerenciar Produtos',
+                        steps: [
+                            'Filtre por Pesquisar por, Marketplace e Conta. A lista mostra Produto, Cores, Tamanho, Status e Integração.',
+                            'Novo: escolha a Plataforma e a Tabela de Preço, selecione o Produto e informe Peso Bruto/Líq. (g), Alt., Larg. e Comp. (cm).',
+                            'Escolha o Tipo de Anúncio (Clássico, Premium ou Grátis) e, no TikTok Shop, a tabela de medidas.',
+                            'Selecione a categoria e a subcategoria da plataforma e as contas que vão receber o anúncio. Confira as variações (Cor, Tamanho, Saldo) e envie.',
+                            'Importar traz anúncios já existentes na plataforma; Exibir Conciliação mostra o vínculo de um produto (um por vez).',
+                            'Pausar Anúncio deixa o anúncio indisponível para novas vendas; Reativar Anúncio volta a vender.'
+                        ]
+                    },
+                    {
+                        title: 'Gerenciar Pedidos',
+                        access: 'Integração > MarketPlaces > Gerenciar Pedidos',
+                        steps: [
+                            'Filtre por Marketplace e Prazo Envio (Todos, Despachar hoje, Atrasados). Com Despachar hoje / Atrasados o período de datas é ignorado.',
+                            'Colunas: Marketplace, Nº Pedido, Nº Marketplace, Nº NF-e, Nº Acerto, CheckOut, Cliente, Valor Total, Situação Marketplace, Situação Entrega, Previsão Envio, Tp. Frete, ID Rastreio, Cidade, UF.',
+                            'Aprove o pedido e clique em Fazer CheckOut (o pedido precisa estar gerado no Wiki).',
+                            'Emita a NF-e (ou NF-e em Lotes). Em pedidos da Shopee use Enviar Nfe para mandar a nota ao marketplace.',
+                            'Baixar Etiqueta traz a etiqueta do marketplace. Alguns tipos de envio do Mercado Livre emitem a nota pela própria plataforma.'
+                        ],
+                        note: 'O sistema avisa quando existem pedidos cancelados no marketplace que ainda não foram cancelados no Wiki.'
+                    }
+                ],
+                buttons: [
+                    { name: 'Novo', screen: 'Produtos', desc: 'Cria o anúncio na plataforma escolhida.' },
+                    { name: 'Importar', screen: 'Produtos', desc: 'Importa anúncios já existentes.' },
+                    { name: 'Exibir Conciliação', screen: 'Produtos', desc: 'Mostra o vínculo do produto com o anúncio.' },
+                    { name: 'Pausar / Reativar Anúncio', screen: 'Produtos', desc: 'Suspende ou retoma as vendas do anúncio.' },
+                    { name: 'Aprovar', screen: 'Pedidos', desc: 'Gera a venda no Wiki.' },
+                    { name: 'Fazer CheckOut', screen: 'Pedidos', desc: 'Abre o checkout da venda (um pedido por vez).' },
+                    { name: 'NF-e / NF-e em Lotes', screen: 'Pedidos', desc: 'Emite ou imprime as notas.' },
+                    { name: 'Enviar Nfe', screen: 'Pedidos', desc: 'Envia a NF-e ao marketplace (exclusivo Shopee).' },
+                    { name: 'Baixar Etiqueta', screen: 'Pedidos', desc: 'Baixa a etiqueta gerada pelo marketplace.' },
+                    { name: 'Pedidos em Lotes', screen: 'Pedidos', desc: 'Imprime os pedidos.' },
+                    { name: 'Altera Endereço Cliente', screen: 'Pedidos', desc: 'Corrige o endereço.' }
+                ],
+                faq: [
+                    { q: 'Aparece "Esta funcionalidade é exclusiva para pedidos da Shopee".', a: 'Enviar Nfe só existe para Shopee. Nos outros marketplaces a nota segue o fluxo da plataforma.' },
+                    { q: 'Aparece "Pedido ainda não gerado na Wiki. Aprove o pedido antes de fazer o checkout".', a: 'Clique em Aprovar e depois em Fazer CheckOut.' },
+                    { q: 'Aparece "Status de envio sem etiqueta disponível".', a: 'O marketplace ainda não liberou a etiqueta para esse status. Aguarde ou confira a situação do envio na plataforma.' },
+                    { q: 'Quais pedidos preciso despachar hoje?', a: 'Use o filtro Prazo Envio = Despachar hoje (ignora as datas). Atrasados mostra os que passaram do prazo.' },
+                    { q: 'Pausei um anúncio sem querer.', a: 'Selecione o produto e clique em Reativar Anúncio.' }
+                ],
+                practice: [
+                    'Filtrar os pedidos com Prazo Envio = Despachar hoje.',
+                    'Aprovar um pedido de teste e fazer o CheckOut.',
+                    'Abrir a conciliação de um produto anunciado.',
+                    'Pausar e reativar um anúncio de teste.'
+                ]
             }
         ];
 
@@ -2039,7 +2661,10 @@
                 ...(m.cards || []).map(c => `${c.name} ${c.desc} ${c.calc}`),
                 ...(m.charts || []).map(ch => `${ch.title} ${ch.shows} ${ch.purpose} ${ch.howToRead}`),
                 ...(m.practice || []),
-                ...(m.simpleSteps || [])
+                ...(m.simpleSteps || []),
+                // v1.4.0: a busca também procura nas seções Telas e Botões.
+                ...(m.screens || []).map(sc => `${sc.title} ${(sc.steps || []).join(' ')} ${sc.note || ''}`),
+                ...(m.buttons || []).map(b => `${b.name} ${b.desc}`)
             ].join(' '));
 
             return { matches: blob.includes(queryNorm) || faqMatches > 0, faqMatches };
@@ -2346,10 +2971,18 @@
 
             // Manuais simples de módulos do ERP (sem estrutura de cards/gráficos de B.I.)
             if (!m.filters && !m.cards && !m.charts) {
+                // const sections = [
+                //     { id: 'sec-resumo', label: '1. Visão Geral' },
+                //     ...(m.access ? [{ id: 'sec-acesso', label: '2. Como Acessar' }] : []),
+                //     { id: 'sec-passos', label: '3. Passo a Passo' }
+                // ];
+                // v1.4.0: seções opcionais "4. Telas" (m.screens) e "5. Botões" (m.buttons) — usadas nos manuais de Integração.
                 const sections = [
                     { id: 'sec-resumo', label: '1. Visão Geral' },
                     ...(m.access ? [{ id: 'sec-acesso', label: '2. Como Acessar' }] : []),
-                    { id: 'sec-passos', label: '3. Passo a Passo' }
+                    { id: 'sec-passos', label: '3. Passo a Passo' },
+                    ...((m.screens && m.screens.length) ? [{ id: 'sec-telas', label: '4. Telas' }] : []),
+                    ...((m.buttons && m.buttons.length) ? [{ id: 'sec-botoes', label: '5. Botões' }] : [])
                 ];
                 toc.innerHTML = sections.map(s => `<button type="button" onclick="scrollToSec('${s.id}')" class="whitespace-nowrap xl:whitespace-normal text-left px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1A2330] hover:text-emerald-600 dark:hover:text-[#00E676]">${s.label}</button>`).join('');
 
@@ -2377,6 +3010,55 @@
                             </ol>
                         ` : `<p class="text-sm text-slate-500 dark:text-slate-400">Consulte o documento completo na aba <strong>Visualizar PDF</strong> ou clique em <strong>Baixar PDF</strong>.</p>`}
                     </section>
+                    ${(m.screens && m.screens.length) ? `
+                        <!-- v1.4.0: seção opcional 4. Telas -->
+                        <section id="sec-telas" class="rounded-2xl bg-white dark:bg-[#141B24] border border-slate-200 dark:border-[#243040] p-5 sm:p-6">
+                            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4">4. Telas</h2>
+                            <div class="space-y-5">
+                                ${m.screens.map((sc, sIdx) => `
+                                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#1A2330] border border-slate-200 dark:border-[#243040]">
+                                        <h3 class="font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-1"><span class="font-mono text-xs text-emerald-600 dark:text-[#00E676] mr-1">4.${sIdx + 1}</span>${escapeHtml(sc.title)}</h3>
+                                        ${sc.access ? `<div class="font-mono text-[11px] sm:text-xs font-bold text-emerald-700 dark:text-[#00E676] mb-3">${escapeHtml(sc.access)}</div>` : ''}
+                                        <ol class="space-y-2">
+                                            ${(sc.steps || []).map((st, idx) => `
+                                                <li class="flex items-start gap-3 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                                                    <span class="w-5 h-5 rounded-md bg-white dark:bg-[#0B0F14] border border-slate-200 dark:border-[#243040] font-mono text-[10px] font-bold text-emerald-600 dark:text-[#00E676] flex items-center justify-center shrink-0">${idx + 1}</span>
+                                                    <span class="pt-0.5">${escapeHtml(st)}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ol>
+                                        ${sc.note ? `<div class="mt-3 p-3 rounded-lg bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-xs sm:text-sm text-amber-900 dark:text-amber-200"><strong>Atenção:</strong> ${escapeHtml(sc.note)}</div>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </section>
+                    ` : ''}
+                    ${(m.buttons && m.buttons.length) ? `
+                        <!-- v1.4.0: seção opcional 5. Botões -->
+                        <section id="sec-botoes" class="rounded-2xl bg-white dark:bg-[#141B24] border border-slate-200 dark:border-[#243040] p-5 sm:p-6">
+                            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-3">5. Botões</h2>
+                            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-[#243040]">
+                                <table class="w-full text-left text-xs sm:text-sm">
+                                    <thead class="bg-slate-50 dark:bg-[#1A2330] text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-[#243040]">
+                                        <tr>
+                                            <th class="px-4 py-2.5 font-bold">Botão</th>
+                                            <th class="px-4 py-2.5 font-bold">Tela</th>
+                                            <th class="px-4 py-2.5 font-bold">O que faz</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-200 dark:divide-[#243040]">
+                                        ${m.buttons.map(b => `
+                                            <tr>
+                                                <td class="px-4 py-2.5 font-bold text-slate-900 dark:text-white whitespace-nowrap">${escapeHtml(b.name)}</td>
+                                                <td class="px-4 py-2.5 text-slate-500 dark:text-slate-400 whitespace-nowrap">${escapeHtml(b.screen || '')}</td>
+                                                <td class="px-4 py-2.5 text-slate-700 dark:text-slate-300">${escapeHtml(b.desc)}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+                    ` : ''}
                 `;
                 return;
             }
@@ -2813,6 +3495,20 @@
                 if (m.simpleSteps && m.simpleSteps.length) {
                     heading('PASSO A PASSO');
                     m.simpleSteps.forEach((st, idx) => write(`${idx + 1}. ${st}`, 9.5, false, [30, 41, 59], 2));
+                }
+                // v1.4.0: seções opcionais Telas e Botões no PDF gerado.
+                if (m.screens && m.screens.length) {
+                    heading('TELAS');
+                    m.screens.forEach((sc, sIdx) => {
+                        write(`${sIdx + 1}. ${sc.title}`, 10, true, [15, 23, 42], 1);
+                        if (sc.access) write(`Acesso: ${sc.access}`, 8.8, true, [5, 150, 105], 3);
+                        (sc.steps || []).forEach((st, idx) => write(`${idx + 1}) ${st}`, 9, false, [30, 41, 59], 4));
+                        if (sc.note) write(`Atenção: ${sc.note}`, 8.8, true, [146, 64, 14], 3);
+                    });
+                }
+                if (m.buttons && m.buttons.length) {
+                    heading('BOTOES');
+                    m.buttons.forEach(b => write(`• ${b.name}${b.screen ? ' (' + b.screen + ')' : ''}: ${b.desc}`, 9.2, false, [30, 41, 59], 2));
                 }
                 if (m.faq && m.faq.length) {
                     heading('DUVIDAS COMUNS (FAQ)');
