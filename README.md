@@ -1,107 +1,213 @@
-# Wiki Gestão Web – Central de Manuais B.I.
+# Wiki Gestão Web – Central de Manuais
 
-Portal web responsivo para consulta, treinamento e download em PDF dos **8 manuais passo a passo das telas de B.I. (Business Intelligence)** do Gestão Web. Desenvolvido em arquivo único (`index.html`), sem necessidade de banco de dados ou backend.
+![Versão](https://img.shields.io/badge/vers%C3%A3o-1.4.0-00A86B)
+![Manuais](https://img.shields.io/badge/manuais-21-007A85)
+![HTML](https://img.shields.io/badge/HTML5-arquivo%20%C3%BAnico-E34F26)
+![Tailwind](https://img.shields.io/badge/Tailwind%20CSS-CDN-38BDF8)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E)
 
----
+Portal web da equipe de suporte da Wiki Sistemas para **consultar, estudar e baixar em PDF** os manuais passo a passo do **Wiki Gestão Web**.
 
-## Principais Funcionalidades
+Cada manual mostra as telas do sistema com o passo a passo, o que cada botão faz, as mensagens que aparecem, as dúvidas comuns dos clientes e um roteiro prático para treinar.
 
-- **Catálogo por Módulos:** Organização dos 8 manuais em 3 categorias — *Comercial & Vendas*, *Financeiro* e *Produção*.
-- **Busca Global Inteligente:** Pesquisa simultânea em títulos, filtros, cards, gráficos, regras de negócio e dúvidas de clientes. Quando há correspondência no FAQ, o card exibe um atalho direto para a aba de dúvidas já filtrada.
-- **Leitura Completa em 4 Abas:**
-  1. **Passo a Passo Completo:** Sumário lateral fixo, caminho de acesso (`OUT11`), visão geral, tabela de filtros, regras de dados, fórmulas dos cards, explicação dos gráficos, filtro cruzado e roteiros de uso no dia a dia.
-  2. **Dúvidas Comuns (Suporte):** FAQ pesquisável em formato de acordeão com respostas padronizadas para a equipe de suporte.
-  3. **Roteiro Prático Interativo:** Checklist passo a passo para treinamento em base de teste, com progresso salvo automaticamente no navegador (`localStorage`).
-  4. **Visualizar PDF:** Leitor embutido (`iframe`) que carrega o PDF oficial anexado localmente ou hospedado na pasta `pdfs/`.
-- **Gerenciador / Upload de PDFs Locais:** Permite arrastar e soltar os arquivos `.pdf` do computador para teste imediato, com identificação automática pelo número (`01` a `08`) ou nome do arquivo.
-- **Download Inteligente com Fallback (`jsPDF`):**
-  1. Se o PDF oficial foi anexado no gerenciador, baixa o arquivo anexado.
-  2. Se o site estiver hospedado e o arquivo existir na pasta `./pdfs/`, baixa o PDF oficial do servidor.
-  3. Caso o arquivo ainda não esteja disponível, gera e baixa automaticamente um PDF formatado com todo o conteúdo do manual via `jsPDF` (sem erro 404).
-- **Tema Escuro & Claro:** Padrão em Dark Mode (grafite `#0B0F14` com destaque verde `#00E676`) e alternância para Light Mode salva no navegador.
+O portal é um **arquivo único** (`index.html`): não tem banco de dados nem servidor de aplicação, então basta abrir no navegador ou publicar em qualquer hospedagem estática.
+
+> [!IMPORTANT]
+> **Uso interno da equipe de suporte.** Este portal é material de trabalho e treinamento do suporte. Ele **não é material para clientes**: não envie o link, os PDFs ou prints do portal para clientes. Use o conteúdo para entender a tela e orientar o cliente com as suas palavras.
 
 ---
 
-## Manuais Incluídos (Permissão `OUT11`)
+## Sumário
 
-| Nº | Manual | Módulo | Arquivo PDF Esperado |
-| :--- | :--- | :--- | :--- |
-| **01** | B.I – Análise de Vendas | Comercial & Vendas | `01 - BI Analise de Vendas - Passo a passo.pdf` |
-| **02** | B.I – Geolocalização | Comercial & Vendas | `02 - BI Geolocalizacao - Passo a passo.pdf` |
-| **03** | B.I – Análise Clientes e Vendedores | Comercial & Vendas | `03 - BI Clientes e Vendedores - Passo a passo.pdf` |
-| **04** | B.I – Análise de Produtos | Comercial & Vendas | `04 - BI Produtos - Passo a passo.pdf` |
-| **05** | B.I – Fluxo de Caixa - Anual | Financeiro | `05 - BI Fluxo de Caixa Anual - Passo a passo.pdf` |
-| **06** | B.I – Análise de DRE | Financeiro | `06 - BI Analise de DRE - Passo a passo.pdf` |
-| **07** | B.I – Posição da Produção | Produção | `07 - BI Posicao da Producao - Passo a passo.pdf` |
-| **08** | B.I – Ordem de Produção | Produção | `08 - BI Ordem de Producao - Passo a passo.pdf` |
+- [Funcionalidades](#funcionalidades)
+- [Módulos e manuais](#módulos-e-manuais)
+- [Estrutura de pastas](#estrutura-de-pastas)
+- [Como usar](#como-usar)
+- [Como atualizar ou adicionar manuais](#como-atualizar-ou-adicionar-manuais)
+- [O que mudou desde a versão 1.0](#o-que-mudou-desde-a-versão-10)
+- [Tecnologias](#tecnologias)
+- [Links](#links)
 
 ---
 
-## Estrutura de Pastas para Hospedagem
+## Funcionalidades
 
-Após converter seus arquivos `.docx` para `.pdf`, coloque-os dentro de uma pasta chamada `pdfs/` no mesmo diretório do `index.html`:
+**Navegação**
+- **Tela inicial:** explica para que serve a central, o intuito e como usar, com o aviso de uso interno.
+- **Menu lateral por módulo do ERP:** cada módulo tem a cor e o ícone do sistema e uma **seta** que mostra os manuais dele direto no menu.
+- **Subgrupos no menu:** por exemplo, Integração › **Marketplaces** › Shopee / Mercado Livre / TikTok Shop.
+- **Menu recolhível (computador):** o botão no topo do menu deixa só os ícones dos módulos, para estudar com a tela maior. O portal lembra a escolha.
+- **Celular:** o botão ☰ abre o menu por cima da tela.
+- **Busca global:** procura em todos os manuais, inclusive nos passos, nas tabelas, nos botões, nos filtros, nos cards e gráficos do B.I. e nas dúvidas comuns. Quando a busca bate em uma dúvida do FAQ, o card mostra o selo **"respostas no FAQ"**, que leva direto à aba de dúvidas já filtrada.
+
+**Leitor de manual (4 abas)**
+- **Passo a Passo:** sumário lateral fixo, caminho de acesso e, em cada tela, introdução, passos numerados, tabelas (campos, colunas, mensagens) e observações. Nos manuais de B.I. aparecem também os filtros, as fórmulas dos cards e a explicação dos gráficos.
+- **Dúvidas Comuns:** FAQ pesquisável, em acordeão, com respostas padronizadas para as perguntas mais frequentes dos clientes.
+- **Roteiro Prático:** checklist para treinar em base de teste. O progresso fica salvo no navegador.
+- **Visualizar PDF:** leitor embutido com o PDF oficial do manual (pasta `pdfs/`).
+
+**Download do PDF**
+1. Se o portal estiver hospedado (`http://` ou `https://`) e o arquivo existir em `pdfs/`, baixa o **PDF oficial**.
+2. Se não, **gera na hora** um PDF formatado com todo o conteúdo do manual (jsPDF), sem erro 404.
+
+> O portal é **somente leitura**: o antigo gerenciador "Gerenciar / Subir PDFs" foi retirado. Os PDFs oficiais são publicados na pasta `pdfs/`.
+
+**Geral**
+- **Tema claro e escuro.**
+- **Página Versões & Desenvolvimento:** changelog e roadmap.
+- **Rodapé:** acesso ao Wiki Gestão Web (tela de login) e ao canal da Wiki no YouTube.
+
+---
+
+## Módulos e manuais
+
+O menu segue os módulos do ERP: Config. Gerais, Estoque, Comercial, Integração, Financeiro, Produção, Representação, Compras, Fiscal, CRM e Dashboard (Power BI), mais a área **Extra**.
+
+Os módulos ainda sem manual aparecem como **"Documentação em preparação"**.
+
+### Manuais publicados (v1.4.0)
+
+| Nº | Módulo | Manual | Arquivo PDF esperado em `pdfs/` |
+|---|---|---|---|
+| 01 | Dashboard › Comercial | B.I – Análise de Vendas | `01 - BI Analise de Vendas - Passo a passo.pdf` |
+| 02 | Dashboard › Comercial | B.I – Geolocalização | `02 - BI Geolocalizacao - Passo a passo.pdf` |
+| 03 | Dashboard › Comercial | B.I – Análise Clientes e Vendedores | `03 - BI Clientes e Vendedores - Passo a passo.pdf` |
+| 04 | Dashboard › Comercial | B.I – Análise de Produtos | `04 - BI Produtos - Passo a passo.pdf` |
+| 05 | Dashboard › Financeiro | B.I – Fluxo de Caixa - Anual | `05 - BI Fluxo de Caixa Anual - Passo a passo.pdf` |
+| 06 | Dashboard › Financeiro | B.I – Análise de DRE | `06 - BI Analise de DRE - Passo a passo.pdf` |
+| 07 | Dashboard › Produção | B.I – Posição da Produção | `07 - BI Posicao da Producao - Passo a passo.pdf` |
+| 08 | Dashboard › Produção | B.I – Ordem de Produção | `08 - BI Ordem de Producao - Passo a passo.pdf` |
+| 09 | Integração | Fluxo Geral do Pedido e dos Produtos | `09 - Integracao Fluxo Geral - Passo a passo.pdf` |
+| 10 | Integração | Tray | `10 - Integracao Tray - Passo a passo.pdf` |
+| 11 | Integração | Bling | `11 - Integracao Bling - Passo a passo.pdf` |
+| 12 | Integração | NuvemShop | `12 - Integracao NuvemShop - Passo a passo.pdf` |
+| 13 | Integração | WooCommerce | `13 - Integracao WooCommerce - Passo a passo.pdf` |
+| 14 | Integração | Correios (Pré-Postagem) | `14 - Integracao Correios Pre-Postagem - Passo a passo.pdf` |
+| 15 | Integração | Vesti | `15 - Integracao Vesti - Passo a passo.pdf` |
+| 16 | Integração | ViaShop | `16 - Integracao ViaShop - Passo a passo.pdf` |
+| 17 | Integração | Shopify | `17 - Integracao Shopify - Passo a passo.pdf` |
+| 18 | Integração | Magazord | `18 - Integracao Magazord - Passo a passo.pdf` |
+| 19 | Integração › Marketplaces | Shopee | `19 - Integracao Marketplaces Shopee - Passo a passo.pdf` |
+| 20 | Integração › Marketplaces | Mercado Livre | `20 - Integracao Marketplaces Mercado Livre - Passo a passo.pdf` |
+| 21 | Integração › Marketplaces | TikTok Shop | `21 - Integracao Marketplaces TikTok Shop - Passo a passo.pdf` |
+
+Os manuais **10 a 21** são da versão detalhada: cada tela tem introdução e tabelas. Também existem em Word (`Manual_<Nome>_Detalhado.docx`), fora deste repositório.
+
+---
+
+## Estrutura de pastas
 
 ```text
-wiki-bi-gestao-web/
-├── index.html
+/
+├── index.html      # o portal inteiro (HTML + CSS + JavaScript + conteúdo dos manuais)
 ├── README.md
-└── pdfs/
+└── pdfs/           # opcional: PDFs oficiais dos manuais
     ├── 01 - BI Analise de Vendas - Passo a passo.pdf
-    ├── 02 - BI Geolocalizacao - Passo a passo.pdf
-    ├── 03 - BI Clientes e Vendedores - Passo a passo.pdf
-    ├── 04 - BI Produtos - Passo a passo.pdf
-    ├── 05 - BI Fluxo de Caixa Anual - Passo a passo.pdf
-    ├── 06 - BI Analise de DRE - Passo a passo.pdf
-    ├── 07 - BI Posicao da Producao - Passo a passo.pdf
-    └── 08 - BI Ordem de Producao - Passo a passo.pdf
+    ├── ...
+    └── 21 - Integracao Marketplaces TikTok Shop - Passo a passo.pdf
 ```
 
-> **Importante:** Mantenha os nomes dos arquivos exatamente como listados acima para que o portal detecte e exiba os PDFs oficiais automaticamente.
+> [!NOTE]
+> Converta os manuais (`.docx`) para `.pdf` e mantenha os nomes **exatamente** como na tabela acima, para o portal achar os PDFs oficiais. Se um PDF não existir, o portal gera um automaticamente com o conteúdo do manual.
 
 ---
 
-## Como Usar
+## Como usar
 
-### 1. Testar Localmente (sem servidor)
-1. Abra o arquivo `index.html` diretamente no navegador (Chrome, Edge ou Firefox).
-2. Clique no botão **Gerenciar / Subir PDFs** no canto superior direito.
-3. Arraste seus arquivos `.pdf` para a área de upload para testar a visualização embutida e o download dos originais.
+### Abrir direto no navegador
+Dê dois cliques no `index.html` (Chrome, Edge ou Firefox). Tudo funciona, mas com o arquivo aberto direto (`file://`) o navegador, por segurança, não deixa o portal ler a pasta `pdfs/`. Nesse caso o botão de PDF gera o arquivo na hora. Para ver os PDFs oficiais, use um servidor local ou a hospedagem.
 
-> *Observação:* Por política de segurança dos navegadores (`CORS`), a detecção automática da pasta `./pdfs/` funciona apenas via protocolo `http://` ou `https://` (servidor local ou hospedagem). Abrindo via `file://`, utilize o botão **Gerenciar / Subir PDFs** ou o gerador automático embutido.
-
-### 2. Rodar com Servidor Local (opcional)
-Se quiser testar com a pasta `./pdfs/` carregando automaticamente na sua máquina:
+### Servidor local
+Na pasta do projeto, rode um dos comandos e abra `http://localhost:8080`:
 
 ```bash
-# Usando Python 3
 python -m http.server 8080
-
-# Ou usando Node.js (npx)
-npx serve .
 ```
-Depois, acesse `http://localhost:8080` no navegador.
 
-### 3. Publicar na Web ou Intranet
-Como o projeto é 100% estático, basta subir a pasta com o `index.html` e a subpasta `pdfs/` para qualquer servidor web:
-- **Hospedagem gratuita:** Netlify, Vercel, GitHub Pages ou Cloudflare Pages.
-- **Servidor interno / Intranet:** IIS (Windows Server), Nginx ou Apache.
+```bash
+npx serve . -l 8080
+```
 
----
+### Publicar
+Qualquer hospedagem de arquivos estáticos serve: GitHub Pages, Netlify, Vercel, Cloudflare Pages ou um servidor da intranet (IIS, Nginx, Apache). Envie o `index.html` e, se quiser, a pasta `pdfs/`.
 
-## Como Atualizar ou Adicionar Manuais
-
-Todo o conteúdo estruturado fica concentrado na constante `MANUALS` dentro da tag `<script>` no arquivo `index.html`. Para editar um texto, incluir uma nova dúvida frequente no FAQ ou adicionar o manual `09`, basta editar ou duplicar um objeto dentro de `MANUALS` seguindo a mesma estrutura de campos (`num`, `id`, `title`, `module`, `pdfPath`, `pdfName`, `filters`, `cards`, `charts`, `faq`, `practice`).
+> [!WARNING]
+> Como o conteúdo é de uso interno, prefira publicar em local com acesso restrito à equipe (intranet ou repositório/hospedagem privada).
 
 ---
 
-## Tecnologias Utilizadas
+## Como atualizar ou adicionar manuais
 
-- **HTML5 & JavaScript (Vanilla ES6+)** — Arquitetura leve em arquivo único, sem dependências de build.
-- **Tailwind CSS (via CDN)** — Estilização responsiva e suporte nativo a Dark/Light Mode.
-- **jsPDF (via CDN)** — Geração dinâmica de PDFs no navegador como fallback inteligente.
-- **Google Fonts** — Tipografia *Inter* (leitura) e *JetBrains Mono* (códigos e permissões).
-- **Web Storage API (`localStorage`)** — Persistência local do tema escolhido e do progresso nos roteiros práticos.
+Todo o conteúdo fica no próprio `index.html`, dentro da tag `<script>`, na constante **`MANUALS`**. Cada manual é um objeto:
+
+```js
+{
+    num: '19',                          // número exibido (ordem)
+    id: 'int-mkp-shopee',               // identificador único
+    areaId: 'integracao',               // módulo do menu (ver AREAS / ERP_AREAS / EXTRA_AREAS)
+    submodule: 'Geral',                 // submódulo (usado no Dashboard e no Extra)
+    group: 'Marketplaces',              // opcional: subgrupo no menu lateral
+    groupLabel: 'Shopee',               // opcional: nome curto dentro do subgrupo
+    title: 'Integração – Marketplaces – Shopee',
+    pdfPath: 'pdfs/19 - Integracao Marketplaces Shopee - Passo a passo.pdf',
+    pdfName: '19 - Integracao Marketplaces Shopee - Passo a passo.pdf',
+    detailed: true,                     // manual detalhado
+    summary: 'Resumo do manual.',
+    access: 'Menu lateral > Integração > ...',
+    simpleSteps: ['Passo rápido 1', 'Passo rápido 2'],
+    screens: [{
+        title: 'Nome da tela',
+        access: 'Caminho no sistema',
+        intro: 'Para que serve a tela.',
+        steps: ['Passo 1', 'Passo 2'],
+        tables: [{ title: 'Mensagens', cols: ['Mensagem', 'O que fazer'], rows: [['...', '...']] }],
+        note: 'Observação.'
+    }],
+    buttons: [{ name: 'Novo', screen: 'Produtos', desc: 'O que o botão faz.' }],
+    faq: [{ q: 'Pergunta do cliente', a: 'Resposta' }],
+    practice: ['Item do roteiro prático']
+}
+```
+
+Os manuais de **B.I. (01 a 08)** usam, no lugar de `screens`, os campos próprios do painel: `filters` (filtros), `cards` (indicadores e fórmulas), `charts` (gráficos), além de `faq` e `practice`. Para um novo painel, duplique um desses manuais.
+
+**Boas práticas**
+- **Versão:** ao publicar mudanças, atualize `APP_VERSION` e registre o que mudou na constante `CHANGELOG` (aparece na página Versões & Desenvolvimento).
+- **Conteúdo antigo:** ao substituir um manual, mantenha a versão anterior comentada (`/* ... */`) logo acima da nova.
+- **Configuração:** não coloque configuração nos manuais de integração (token, chaves de API, parâmetros de conexão). Ela é documentada separadamente na área **Extra**.
 
 ---
 
-**Versão da Documentação:** 1.0 — Novembro de 2026
+## O que mudou desde a versão 1.0
+
+| Antes (1.0) | Agora (1.4.0) |
+|---|---|
+| 8 manuais de B.I. em 3 categorias | 21 manuais, organizados pelos módulos do ERP (B.I., Integrações e Marketplaces) |
+| Gerenciador "Gerenciar / Subir PDFs" | Retirado: portal somente leitura, PDFs oficiais na pasta `pdfs/` |
+| Tela inicial com todos os cards | Tela inicial explicativa, com aviso de uso interno |
+| Menu fixo | Menu com setas, subgrupos e modo recolhido só com ícones |
+| — | Manuais detalhados (introdução e tabelas por tela), página de versões e rodapé com links |
+
+O histórico completo fica na página **Versões & Desenvolvimento** do portal.
+
+---
+
+## Tecnologias
+
+- HTML5 + JavaScript (ES6+), sem framework e sem etapa de build
+- [Tailwind CSS](https://tailwindcss.com/) via CDN
+- [jsPDF](https://github.com/parallax/jsPDF) via CDN (geração de PDF no navegador)
+- Google Fonts: Inter e JetBrains Mono
+- Web Storage API (`localStorage`): tema, menu recolhido e progresso do roteiro prático
+
+---
+
+## Links
+
+- **Wiki Gestão Web (acesso ao sistema):** https://app.wikisistemas.com.br/
+- **Canal da Wiki Sistemas no YouTube:** https://www.youtube.com/@wikisistemas
+
+---
+
+**Versão da documentação:** 1.4.0 • Novembro/2026  
+**Desenvolvido por** Erick Souza
